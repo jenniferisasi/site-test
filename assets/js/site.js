@@ -28,6 +28,25 @@
     if (here && t && t.file === here.file) { a.setAttribute('aria-current', 'page'); }
   });
 
+  // ---- CV side menu: highlight the section being read -------------------------------------------
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.side .jump a[href^="#cv-"]'));
+    if (!links.length || !('IntersectionObserver' in window)) { return; }
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    function mark(id) {
+      links.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+      });
+    }
+    function update() {
+      var current = heads[0];
+      heads.forEach(function (h) { if (h && h.getBoundingClientRect().top <= 140) { current = h; } });
+      if (current) { mark(current.id); }
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+
   // ---- filters (publications, projects) -------------------------------------------------------
   document.querySelectorAll('[data-filter-root]').forEach(function (root) {
     var name = root.getAttribute('data-filter-root');
