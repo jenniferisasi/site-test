@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Acercamiento a la red de actores y actrices de las películas de Pedro Almodovar">
+
+<title>El elenco de Pedro Almodóvar – Jennifer Isasi</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<link href="../assets/cursor/brick.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-html-5276476b5bdb9cfe1f92c505466e0bf3.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<meta name="site-base" content="">
+<script>document.documentElement.className+=" js";window.SITE_PAGES=[["index.html","es/index.html"],["projects.html","es/proyectos.html"],["publications.html","es/publicaciones.html"],["citations.html","es/citas.html"],["cv.html","es/cv.html"]];</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css">
+<script defer="" src="../assets/js/site.js"></script>
+
+
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta property="og:title" content="El elenco de Pedro Almodóvar – Jennifer Isasi">
+<meta property="og:description" content="Acercamiento a la red de actores y actrices de las películas de Pedro Almodovar">
+<meta property="og:site_name" content="Jennifer Isasi">
+<meta name="twitter:title" content="El elenco de Pedro Almodóvar – Jennifer Isasi">
+<meta name="twitter:description" content="Acercamiento a la red de actores y actrices de las películas de Pedro Almodovar">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body>
+
+<header class="site-header"><div class="wrap header-row"><a class="brand" href="../">Jennifer Isasi</a><nav aria-label="Main" class="nav"><a href="../index.html" data-nav="about">About</a><a href="../projects.html" data-nav="projects">Projects</a><a href="../publications.html" data-nav="publications">Publications</a><a href="../citations.html" data-nav="citations">Citations</a><a href="../cv.html" data-nav="cv">CV</a><a class="lang-switch" id="lang-switch" href="../es/" hreflang="es" lang="es" aria-label="Leer en español">ES</a></nav></div></header>
+
+<header id="title-block-header">
+<h1 class="title">El elenco de Pedro Almodóvar</h1>
+
+</header>
+
+
+<div class="project">
+<p><a class="back" href="../projects.html">← Projects</a></p>
+<h1 id="el-elenco-de-pedro-almodóvar">El elenco de Pedro Almodóvar</h1>
+<p>Pedro Almodóvar ha vuelto a la gran pantalla este año con <em>Dolor y gloria</em> y todo parece indicar que está siendo un éxito. Yo no la he visto todavía pero, he de confesar, al ver el trailer pensé ¡otra vez los mismos! Banderas, Pé, Cecilia Roth, Asier Etxeandia… algo que se ve muy bien en el propio cartel de la película:</p>
+<p><img src="../assets/img/projects/post_almodovar-dolor-y-gloria.jpeg" alt="Cartel de la película Dolor y gloria de Almodóvar" title="Cartel de la película 'Dolor y gloria' de Almodóvar" width="50%" height="50%"></p>
+<p>Me picó la curiosidad por saber si Penélope Cruz estaría en el centro de la red de actrices y actores que Almodóvar suele contratar para sus películas.</p>
+<p>¡Manos a la obra!</p>
+<h2 id="extracción-de-datos-de-reparto">Extracción de datos de reparto</h2>
+<p>Para este experimento primero tomé los datos del “full cast” (reparto completo) de cada una de <a href="https://www.imdb.com/name/nm0000264/?ref_=nv_sr_1?ref_=nv_sr_1#director">las películas de las que Almodóvar ha sido director</a> de la Base de Datos de Películas de Internet (IMDb). Para ello utilicé el “copia y pega” de toda la vida, pues no se trata de muchas películas. Extraje los datos de 25 películas (con algún corto incluido) pues faltan los datos de las primeras creaciones del director. Para algo más amplio conviene extraer los datos mediante un algoritmo de <em>webscrapping</em>. Puesto que IMDb tiene un <em>record</em> para cada persona en su base, no fue necesario realizar una limpieza de datos normalizando los nombres del reparto ni de las películas (cuyos títulos sí traduje) pues el sistema no da base a variaciones ortográficas o problemas similares que ocurren en otros sistemas.</p>
+<p>Primero, creé una tabla (luego CSV) con las columnas año, película, reparto y personaje (esta variable no la he utilizado), lo que me permitió, a su vez, crear un listado de características de cada persona con su género.</p>
+<p>A partir del listado del elenco de cada película, generé un archivo de co-aparición en cada película con un <em>loop</em> en R (reciclado de mi tesis). Lo que este código hace es crear un <em>data frame</em> estableciendo parejas de un listado. Por ejemplo, de este listado de cuatro personas en la última película</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Dolor y gloria</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Antonio Banderas</td>
+</tr>
+<tr class="even">
+<td>Asier Etxeandia</td>
+</tr>
+<tr class="odd">
+<td>Leonardo Sbaraglia</td>
+</tr>
+<tr class="even">
+<td>Nora Navas</td>
+</tr>
+</tbody>
+</table>
+<p>se genera un archivo de dos columnas que, para los propósitos de la red ,se llaman “source” (emisor) y “target” (receptor):</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Antonio Banderas</td>
+<td>Asier Etxeandia</td>
+</tr>
+<tr class="even">
+<td>Antonio Banderas</td>
+<td>Leonardo Sbaraglia</td>
+</tr>
+<tr class="odd">
+<td>Antonio Banderas</td>
+<td>Nora Navas</td>
+</tr>
+<tr class="even">
+<td>Asier Etxeandia</td>
+<td>Leonardo Sbaraglia</td>
+</tr>
+<tr class="odd">
+<td>Asier Etxeandia</td>
+<td>Nora Navas</td>
+</tr>
+<tr class="even">
+<td>Leonardo Sbaraglia</td>
+<td>Nora Navas</td>
+</tr>
+</tbody>
+</table>
+<p>Este listado indica la co-aparición de dos actores o actrices en una misma película, sin tener en cuenta si son protagonistas, secundarios, terciarios, la cantidad de palabras que dicen en la película, el tiempo que pasan en pantalla, etc.</p>
+<h2 id="análisis-de-red-en-gephi">Análisis de red en Gephi</h2>
+<p>El siguiente paso para realizar un análisis de la red de reparto de Almodóvar es cargar los datos de nodos y aristas en Gephi. La red completa del elenco de Almodóvar tiene, así, en total, 529 personas o nodos con 13214 conexiones o aristas, es decir, que aparecen en la misma película entre todos ellos 13214 veces.</p>
+<p>En término del género del reparto (datos no contrastados, por lo que puede haber algún error), la red está dividida de forma equilibrada con un 51.42% de hombres y 48.58% de mujeres. Sin embargo, si tenemos en cuenta el grado de conectividad en orden descendiente, hay más actrices que actores, es decir, que Almodóvar repite más con su reparto femenino que masculino. La intuición y la memoria me dicen que esto ya lo sabíamos.</p>
+<p>Por supuesto, Antonio Banderas está en el top 10 de más conectados con un total de 215 conexiones (o <em>degree</em> en el análisis de redes), con Penélope Cruz algo más alejada en la lista con 160 conexiones, lo cual la coloca todavía en un puesto prominente. Cecilia Roth es la número 2 en el listado ordenado por grado, con 275 conexiones.</p>
+<p>El análisis también nos indica que se generan 11 comunidades. Esto quiere decir, explicado de forma sencilla, que de la forma en que se repite el reparto en el total de 25 películas hay 11 grupos que podemos distinguir puesto que aparecen juntos en mayor medida o más veces. Es un número más alto de lo que me esperaba, la verdad, teniendo en cuenta que Almodóvar suele repitir a sus favoritas (por decirlo de alguna manera). Ahora bien, el número de personas por comunidad sí varía significativamente entre comunidades.</p>
+<p><img src="../assets/img/projects/post_almodovar-almodovar_mod.png" alt="Gráfico de distribución del tamaño de cada comunidad según el altoritmo de modularidad de Gephi" title="Distribución del tamaño de cada comunidad de Almodóvar" width="100%" height="100%"></p>
+<p>Gephi genera estos datos de forma rápida y nos permite extraerlos en formato de valores separados por comas para poder realizar futuros análisis o simplemente estudiar los datos de otra forma. Por ejemplo, podemos generar un gráfico con la distribución del grado de centralidad en otro programa a partir de dichos datos.</p>
+<p><img src="../assets/img/projects/post_almodovar-almodovar_degree_graph.png" alt="Gráfico de distribución del grado de centralidad por reparto" title="Distribución del grado de centralidad de todo el reparto en la red de Almodóvar" width="100%" height="100%"></p>
+<p>Ahora bien, ¿quién o quiénes quedan en el centro de esta red de reparto? ¿Cómo quedan distribuidos el resto de actores y actrices? Hay alguna incidencia en la distribución de la red según el género? Veamos.</p>
+<h2 id="visualización-de-red-en-gephi">Visualización de red en Gephi</h2>
+<p>Para generar la visualización de la red almodovariana, he utilizado el algoritmo ForceAtlas2 con una escala de 250 puntos, con la gravedad “activada” con un grado de 0.8 (esto hace que todos los nodos de la red queden más cercanas al centro, lo cual es muy útil si tienes nodos no conectados a la red mayor). Además, he estudiado diferentes variables según el grado de conectividad y el posicionamiento del reparto en la red, su género, la formación de comunidades, y la situación del reparto por películas.</p>
+<h3 id="grado-de-distribución-y-género">Grado de distribución y género</h3>
+<p>Pues bien, estudiando los parámetros de grado de centralidad en los nodos y un mayor peso en las aristas, vemos que el actor céntrico, más conectado, es el hermano menor y productor habitual en las películas de Pedro: Agustín Almodóvar. Este cuenta con un grado de conexión de 496 puntos, y es que resulta que aparece en las 22 de las 25 películas de este conjunto de datos.</p>
+<p>Cercanas al centro por su aparición continuada en las películas de Almodóvar también están Cecilia Roth (275 conexiones, 8 películas), Chus Lampreave (254 conexiones, 10 películas), Carlos García Cambero (246 conexiones, 7 películas), Esther García, Marisa Paredes, Antonio Banderas y Fernando Iglesias.</p>
+<p><img src="../assets/img/projects/post_almodovar-almodovar_degree.jpg" alt="Visualización de la red del reparto de Almodóvar con medidas de centralidad y peso de las aristas" title="Red del reparto de Almodóvar con medidas de centralidad y peso de las aristas" width="100%" height="100%"></p>
+<p>Penélope Cruz queda bastante alejada del centro, digamos en un segundo nivel aunque aparece en 8 filmes pero con un menor número de actores y actrices. Su grado de conectividad está cercano al del propio Pedro Almodóvar, la famosa Carmen Machi, Julieta Serrano y Lola Dueñas.</p>
+<p>Ya hemos dicho que el reparto de Almodóvar presenta una división bastante equilibrada en cuanto al número de mujeres y hombres con los que cuenta en sus películas, y que las mujeres ocupan un mayor grado de conectividad en la red. Podemos visualizar los datos para comprobar que, efectivamente, hay una distribución igual de ambos géneros, pues no pesa uno más que otro en el centro ni la periferia de la red.</p>
+<p><img src="../assets/img/projects/post_almodovar-almodovar_degree_gender.jpg" alt="Visualización de la red del reparto de Almodóvar con medidas de centralidad y peso de las aristas por género" title="Red del reparto de Almodóvar con medidas de centralidad y peso de las aristas por género" width="100%" height="100%"></p>
+<h3 id="las-comunidades-del-reparto">Las comunidades del reparto</h3>
+<p>El algoritmo de modularidad de Gephi ha determinado que del total de 25 películas, el reparto queda distribuido en 11 comunidades bastante bien definidas. Ahora bien, casi el 60% del total del reparto, esto es, de 529 actores y actrices del elenco de Almodóvar, quedan agrupados en 3 comunidades. Curiosamente, la comunidad con el mayor número de personas más conectadas entre ellas queda en la periferia de la red (arriba a la derecha, en color ocre), aunque su elenco tiene un alto grado de conectividad y quedan, por tanto, al centro. Es en esta comunidad en la que Cecilia Roth y Antonio Banderas quedan unidos.</p>
+<p><img src="../assets/img/projects/post_almodovar-almodovar_degree_mod.jpg" alt="Visualización de la red del reparto de Almodóvar con medidas de centralidad y división por comunidades" title="Red del reparto de Almodóvar con medidas de centralidad y su división por comunidades" width="100%" height="100%"></p>
+<p>En la segunda comunidad con un mayor porcentaje del reparto es donde aparecen otras de las actrices favoritas del director: Carmen Maura y Rossy de Palma, junto con Agustín Almodóvar y Chus Lampreave. Esta comunidad queda bastante centrada en la red (centro y abajo derecha, en rosa). Penélope Cruz tiene su propio grupo de co-apariciones según este algoritmo, con Esther García, Fernando Iglesias, Carmen Machi y Susi Sánchez, entre otros.</p>
+<p>Como veremos a continuación, la distribución del reparto por comunidades queda en mayor medida relacionado con el reparto de cada película.</p>
+<h3 id="visualización-de-la-red-por-película">Visualización de la red por película</h3>
+<p>Al haber añadido en mi base de datos la información de cada película en las aristas o conexiones, también he podido visualizar la misma red pero por película. Esto añade otro tipo de información con la que no contábamos en las visualizaciones previas. Primero, por ejemplo, podemos saber que la película <em>Hable con ella</em> (2002) cuenta con el 26.77% del elenco puesto que es la que cuenta con un mayor número de actores y actrices (85) en el primer listado extraido de IMDb. La particularidad del reparto de esta película es que no se repite demasiado en otras películas, de ahí que en el análisis de modularidad éste forme su propia comunidad (izquierda, en azul oscuro).</p>
+<p>Vemos en las aristas o líneas que salen del nodo de Agustín Almodóvar que, por supuesto, aparece en muchas de las películas de la red, al igual que Antonio Banderas, Cecilia Roth, Chus Lampreave y Penélope Cruz, de nuevo. Como era de esperar, la localización en el centro de la red de los actores y actrices indica su participación en más películas y, al contrario, en la periferia y al borde tenemos a los que repiten menos.</p>
+<p><img src="../assets/img/projects/post_almodovar-almodovar_degree_film.jpg" alt="Visualización de la red del reparto de Almodóvar con medidas de centralidad y división por película" title="Red del reparto de Almodóvar con medidas de centralidad y su división por película" width="100%" height="100%"></p>
+<h3 id="la-red-de-almodóvar-a-través-del-tiempo">La red de Almodóvar a través del tiempo</h3>
+<p>Finalmente, otra cosa que podemos estudiar gracias a los datos obtenidos de la base de datos de internet y añadidos en mi tabla, es la evolución de la red de Almodóvar por año de estreno de cada película. Aprovecho los mismos colores o distribución de la red con cada película (imagen anterior).</p>
+<p>Para no generar una imagen estática e individual con cada año, he creado un pequeño video que muestra únicamente las conexiones o las aristas de la película en tiempo cronológico. Sin ser ninguna sorpresa, se ve claramente que Almodóvar no contó con el elenco que será posteriormente central en su carrera (y la red) para su primer filme, de 1976. Lógico.</p>
+<p>En la segunda película (1980) , no obstante, el número del reparto se amplía y, además, incluye ya a la que serán dos de sus favoritas hasta sus películas más recientes, Cecilia Roth y Carmen Maura.</p>
+<p><img src="../assets/img/projects/post_almodovar-red_almodovar.gif" alt="Gif de la red de Almodóvar" title="Red del reparto de Almodóvar por película" width="100%" height="100%"></p>
+<h2 id="conclusión">Conclusión</h2>
+<p>Penélope Cruz no es el centro de <em>este</em> universo de Almodóvar. Y, sin embargo, yo no puedo separar a Penélope Cruz y Almodóvar en mi mente (acordaos de ese famoso momento en que Pe grita: Pedrooo!). He aprendido, además, que el hermano pequeño de Pedro aparece en casi todas sus películas y, la verdad, no lo sabía.</p>
+<p>Sea como fuere, y como se puede comprobar, en un pequeño momento de inspiración y curiosidad he podido generar una red y un estudio bastante completo (dentro de mis posibilidades) del reparto de Pedro Almodóvar gracias a la extración y visualización de datos.</p>
+<p>Ahora me toca ver <em>Dolor y gloria</em> para cerrar, como espectadora, el ciclo de la trilogía de deseo y ficción que ésta forma con <em>La ley del deseo</em> (1987) y <em>La mala educación</em> (2004).</p>
+</div>
+
+
+<footer class="site-footer"><div class="wrap footer-row"><div class="social"><a href="mailto:j.isasi@psu.edu" aria-label="Email"><i class="bi bi-envelope" aria-hidden="true"></i></a><a href="https://orcid.org/0000-0002-4295-895X" aria-label="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a><a href="https://scholar.google.com/citations?user=LScTVoQAAAAJ" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a><a href="https://github.com/jenniferisasi" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a><a href="https://bsky.app/profile/jenniferisasi.bsky.social" aria-label="Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/jennifer-isasi-007975101" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></div><div class="footer-text"><span>© 2026 Jennifer Isasi</span><span class="muted">Made with Quarto · Hosted on GitHub Pages</span></div></div></footer>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+  tabsets.forEach(function(tabset) {
+    const tabby = new Tabby('#' + tabset.id);
+  });
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/jenniferisasi\.github\.io");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'light-border',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+
+
+
+
+</body></html>
