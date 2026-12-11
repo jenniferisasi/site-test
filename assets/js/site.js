@@ -59,8 +59,9 @@
     function matches(el, group, val) {
       if (val === '*') { return true; }
       var attr = group === 'type' ? 'data-type' : group === 'lang' ? 'data-lang' : 'data-cat';
-      var have = (el.getAttribute(attr) || '').split(' ');
-      return have.indexOf(val) > -1;
+      var raw = el.getAttribute(attr) || '';
+      if (group === 'type') { return raw === val; }  // type names can hold a space, e.g. "Book Chapter"
+      return raw.split(' ').indexOf(val) > -1;
     }
     function apply() {
       var shown = 0;
@@ -153,7 +154,7 @@
         var h = D.hubs[selH];
         $('p-kind').textContent = T.kind_paper;
         $('p-title').textContent = h.title;
-        $('p-meta').textContent = h.meta + ' · ' + T.openalex.replace('{n}', h.count);
+        $('p-meta').textContent = h.meta + ' · ' + (h.z ? T.linked : T.openalex).replace('{n}', h.count);
         var rel = D.cits.map(function (c, i) { return { c: c, i: i }; }).filter(function (o) { return o.c.hubs.indexOf(selH) > -1; });
         $('p-list-h').textContent = T.list_cit.replace('{n}', rel.length);
         rel.forEach(function (o) { list.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); });
@@ -170,7 +171,7 @@
         $('p-title').textContent = T.none_title;
         $('p-meta').textContent = T.none_meta;
         $('p-list-h').textContent = T.list_mine;
-        D.hubs.forEach(function (hb, i) { list.appendChild(item(hb.short, hb.count + ' ' + T.cit_unit, function () { setSel('h' + i); })); });
+        D.hubs.forEach(function (hb, i) { list.appendChild(item(hb.short, hb.count + ' ' + (hb.z ? T.cit_unit_z : T.cit_unit), function () { setSel('h' + i); })); });
       }
     }
     hubEls.forEach(function (el, i) { el.addEventListener('click', function () { setSel('h' + i); }); });

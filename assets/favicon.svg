@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- studs -->
+  <rect x="12" y="5" width="16" height="10" rx="3" fill="#8f0888"/>
+  <rect x="36" y="5" width="16" height="10" rx="3" fill="#8f0888"/>
+  <!-- brick -->
+  <rect x="4" y="12" width="56" height="48" rx="6" fill="#b509ac"/>
+  <rect x="4" y="12" width="56" height="6" rx="3" fill="#ffffff" fill-opacity="0.22"/>
+  <!-- hair behind head -->
+  <path d="M19 40c-3-14 3-24 13-24s16 10 13 24z" fill="#2a1a1f"/>
+  <!-- neck and face -->
+  <rect x="29" y="36" width="6" height="8" fill="#e8b48c"/>
+  <ellipse cx="32" cy="29" rx="8.5" ry="10" fill="#f3c9a6"/>
+  <!-- fringe -->
+  <path d="M23 27c1-8 7-11 12-10 4 1 6 5 6 10-3-4-8-6-12-6-3 0-5 2-6 6z" fill="#2a1a1f"/>
+  <!-- laptop, lid toward us -->
+  <rect x="14" y="42" width="36" height="15" rx="3" fill="#2b2f38"/>
+  <rect x="10" y="55" width="44" height="3.5" rx="1.75" fill="#c8ced6"/>
+  <circle cx="32" cy="49.5" r="2.6" fill="#ffffff"/>
+</svg>

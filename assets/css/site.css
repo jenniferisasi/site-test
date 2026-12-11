@@ -19,6 +19,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
+  min-height: 100vh; display: flex; flex-direction: column;
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--sans); font-size: 17px; line-height: 1.6;
   /* LEGO-brick cursor (assets/cursor). Falls back to the normal cursor. */
@@ -192,6 +193,8 @@ a.um-card:hover { border-color: var(--accent); }
 
 /* ------------------------------------------------ footer */
 .site-footer { margin-top: 24px; background: var(--footer-bg); color: var(--footer-ink); }
+.site-footer { margin-top: auto; }
+body > * { width: 100%; }
 .footer-row { padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px; }
 .social { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
 .social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #fff; text-decoration: none; }
