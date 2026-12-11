@@ -148,22 +148,22 @@ html:not(.js) .btn-abs { display: none; }
 .lg-dash { stroke-dasharray: 5 5; }
 .net-hint { margin: 16px 0 0; min-height: 44px; max-width: 80ch; font-size: 15px; line-height: 22px; }
 .net-layout { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; }
-.net-scroll { flex: 0 1 702px; max-width: 100%; overflow-x: auto; }
-.net { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
-.net svg { position: absolute; left: 0; top: 0; overflow: visible; fill: none; }
+.net-scroll { flex: 1 1 540px; max-width: 702px; min-width: 0; }
+.net { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.net svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
 .net line { stroke-opacity: .5; stroke-width: 1.4; stroke-linecap: round; transition: stroke-opacity .15s; }
 .net .hub, .net .cit { position: absolute; margin: 0; padding: 0; border: 0; }
-.net .hub { border-radius: 50%; border: 2px solid #fff; z-index: 2; }
-.net .hub-label { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px; border-radius: 3px;
+.net .hub { border-radius: 50%; border: 2px solid #fff; z-index: 2; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); transition: opacity .15s; }
+.net .hub-label { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 130px; text-align: center; white-space: normal; line-height: 1.25; padding: 1px 6px; border-radius: 3px;
   background: rgba(255,255,255,.88); color: #000; font-size: 13px; line-height: 18px; font-weight: 600; }
-.net .cit { width: 28px; height: 28px; background: transparent; z-index: 3; display: flex; align-items: center; justify-content: center; }
+.net .cit { width: 28px; height: 28px; background: transparent; z-index: 3; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%); transition: opacity .15s; }
 .net .cit span { display: block; border-radius: 50%; border: 1.5px solid #fff; }
 .net [aria-pressed="true"].hub { border: 3px solid #000; }
 .net [aria-pressed="true"].cit span { border: 3px solid #000; }
 .net.has-sel .dim { opacity: .22; }
 .net.has-sel line.dim { opacity: 1; stroke-opacity: .06; }
 .net.has-sel line.on { stroke-opacity: .95; stroke-width: 2.4; }
-.net-panel { flex: 1 1 280px; min-width: 260px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.net-panel { flex: 0 1 340px; min-width: 260px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .kicker { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
 .p-title { margin-top: 8px; font-family: var(--serif); font-size: 20px; line-height: 1.3; font-weight: 600; }
 .p-meta { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
@@ -232,4 +232,25 @@ body > * { width: 100%; }
   .um-grid { grid-template-columns: 1fr; }
   .footer-text { text-align: left; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .net line { transition: none; } }
+/* network: focus, search, tooltip, list view */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.net .hub:focus-visible, .net .cit:focus-visible { outline: 3px solid #000; outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
+.net .cit:focus-visible { border-radius: 50%; }
+.net .match { filter: drop-shadow(0 0 0 #000); }
+.net .match.hub { outline: 3px solid #000; outline-offset: 2px; }
+.net .match.cit span { outline: 3px solid #000; outline-offset: 1px; }
+.net-tip { position: absolute; z-index: 6; max-width: 280px; padding: 6px 10px; background: #1c1c1d; color: #fff; border-radius: 4px; font-size: 13px; line-height: 18px; pointer-events: none; }
+.net-keys { margin: 4px 0 0; max-width: 80ch; font-size: 13px; line-height: 20px; color: var(--soft); }
+.net-find input { min-height: 44px; width: 260px; max-width: 100%; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; background: #fff; color: var(--ink); }
+.net-find input:focus-visible, .chip:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.net-list { margin-top: 24px; max-width: 860px; }
+.nl-paper { margin: 0 0 28px; padding-left: 16px; border-left: 5px solid var(--line); }
+.nl-paper h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+.nl-meta { margin: 2px 0 8px; font-size: 14px; color: var(--muted); }
+.nl-paper ul { margin: 0; padding-left: 20px; }
+.nl-item { margin: 6px 0; font-size: 15px; line-height: 1.5; }
+.nl-item b { font-weight: 600; margin-right: 4px; }
+html:not(.js) #net-view, html:not(.js) .net-controls, html:not(.js) .net-hint, html:not(.js) .net-keys { display: none; }
+@media (max-width: 640px) { .net .hub-label { font-size: 11px; } .net-find input { width: 100%; } .net-find { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .net line, .net .hub, .net .cit { transition: none; } }
+.net-layout[hidden], .net-list[hidden], .nl-paper[hidden], .nl-item[hidden], .net-tip[hidden] { display: none !important; }

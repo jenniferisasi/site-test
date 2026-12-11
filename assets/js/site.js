@@ -106,12 +106,55 @@
   if (dataEl) {
     var D = JSON.parse(dataEl.textContent);
     var T = D.t;
-    var net = document.getElementById('net');
-    var sel = '';
-    var hubEls = net.querySelectorAll('.hub');
-    var citEls = net.querySelectorAll('.cit');
-    var lines = net.querySelectorAll('line');
     var $ = function (id) { return document.getElementById(id); };
+    var net = $('net'), view = $('net-view'), listEl = $('net-list'), tip = $('net-tip');
+    var hubEls = Array.prototype.slice.call(net.querySelectorAll('.hub'));
+    var citEls = Array.prototype.slice.call(net.querySelectorAll('.cit'));
+    var lines = Array.prototype.slice.call(net.querySelectorAll('line'));
+    var nodes = hubEls.concat(citEls);
+    var sel = '', peek = '', query = '', listMode = false;
+    var matchH = {}, matchC = {};
+
+    function keyOf(el) { return el.getAttribute('data-id'); }
+    function neighbours(key) {
+      var on = { h: {}, c: {} };
+      if (!key) { return on; }
+      var kind = key.charAt(0), idx = parseInt(key.slice(1), 10);
+      on[kind][idx] = true;
+      D.edges.forEach(function (e) {
+        if (kind === 'h' && e[0] === idx) { on.c[e[1]] = true; }
+        if (kind === 'c' && e[1] === idx) { on.h[e[0]] = true; }
+      });
+      return on;
+    }
+
+    // colours, dimming and pressed state for the current selection / hover / search
+    function paint() {
+      var key = peek || sel;
+      var on = neighbours(key);
+      var active = key !== '';
+      var searching = query !== '' && !active;
+      var kind = key.charAt(0), idx = parseInt(key.slice(1), 10);
+      net.classList.toggle('has-sel', active || searching);
+      hubEls.forEach(function (el, i) {
+        var lit = active ? !!on.h[i] : (searching ? !!matchH[i] : true);
+        el.classList.toggle('dim', !lit);
+        el.classList.toggle('match', searching && !!matchH[i]);
+        el.setAttribute('aria-pressed', sel === 'h' + i ? 'true' : 'false');
+      });
+      citEls.forEach(function (el, i) {
+        var lit = active ? !!on.c[i] : (searching ? !!matchC[i] : true);
+        el.classList.toggle('dim', !lit);
+        el.classList.toggle('match', searching && !!matchC[i]);
+        el.setAttribute('aria-pressed', sel === 'c' + i ? 'true' : 'false');
+      });
+      lines.forEach(function (ln) {
+        var h = +ln.getAttribute('data-h'), c = +ln.getAttribute('data-c');
+        var lit = active ? ((kind === 'h' && h === idx) || (kind === 'c' && c === idx)) : (searching && (!!matchH[h] || !!matchC[c]));
+        ln.classList.toggle('on', (active || searching) && lit);
+        ln.classList.toggle('dim', (active || searching) && !lit);
+      });
+    }
 
     function item(label, title, onClick) {
       var b = document.createElement('button');
@@ -123,30 +166,9 @@
       b.addEventListener('click', onClick);
       return b;
     }
-    function setSel(next) { sel = (sel === next) ? '' : next; render(); }
-    function render() {
-      var kind = sel.charAt(0);
-      var idx = parseInt(sel.slice(1), 10);
-      var selH = kind === 'h' ? idx : -1;
-      var selC = kind === 'c' ? idx : -1;
-      var hubOn = {}, citOn = {};
-      D.edges.forEach(function (e) {
-        if (selH === e[0] || selC === e[1]) { hubOn[e[0]] = true; citOn[e[1]] = true; }
-      });
-      net.classList.toggle('has-sel', sel !== '');
-      hubEls.forEach(function (el, i) {
-        el.setAttribute('aria-pressed', selH === i ? 'true' : 'false');
-        el.classList.toggle('dim', sel !== '' && !hubOn[i]);
-      });
-      citEls.forEach(function (el, i) {
-        el.setAttribute('aria-pressed', selC === i ? 'true' : 'false');
-        el.classList.toggle('dim', sel !== '' && !citOn[i]);
-      });
-      lines.forEach(function (ln) {
-        var on = selH === +ln.getAttribute('data-h') || selC === +ln.getAttribute('data-c');
-        ln.classList.toggle('on', sel !== '' && on);
-        ln.classList.toggle('dim', sel !== '' && !on);
-      });
+    function panel() {
+      var kind = sel.charAt(0), idx = parseInt(sel.slice(1), 10);
+      var selH = kind === 'h' ? idx : -1, selC = kind === 'c' ? idx : -1;
       $('net-hint').textContent = sel ? T.hint_sel : T.hint;
       var list = $('p-list'); list.textContent = '';
       var link = $('p-link'); link.hidden = true;
@@ -174,9 +196,122 @@
         D.hubs.forEach(function (hb, i) { list.appendChild(item(hb.short, hb.count + ' ' + (hb.z ? T.cit_unit_z : T.cit_unit), function () { setSel('h' + i); })); });
       }
     }
-    hubEls.forEach(function (el, i) { el.addEventListener('click', function () { setSel('h' + i); }); });
-    citEls.forEach(function (el, i) { el.addEventListener('click', function () { setSel('c' + i); }); });
-    $('net-clear').addEventListener('click', function () { sel = ''; render(); });
+    function render() { paint(); panel(); }
+    function setSel(next) { sel = (sel === next) ? '' : next; render(); }
+
+    // ---- small label next to the node under the pointer or keyboard focus ----------------------
+    function nodeText(el) {
+      var key = keyOf(el), i = parseInt(key.slice(1), 10);
+      if (key.charAt(0) === 'h') { var h = D.hubs[i]; return h.short + ' · ' + h.count + ' ' + (h.z ? T.cit_unit_z : T.cit_unit); }
+      var c = D.cits[i]; return c.label + ' — ' + (c.title.length > 110 ? c.title.slice(0, 107) + '…' : c.title);
+    }
+    function showTip(el) {
+      tip.textContent = nodeText(el);
+      tip.hidden = false;
+      var nr = net.getBoundingClientRect(), er = el.getBoundingClientRect();
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var x = er.left + er.width / 2 - nr.left - w / 2;
+      x = Math.max(6, Math.min(nr.width - w - 6, x));
+      var y = er.bottom - nr.top + 6;
+      if (el.classList.contains('hub')) { y = er.bottom - nr.top + 26; }
+      if (y + h > nr.height - 4) { y = er.top - nr.top - h - 6; }
+      tip.style.left = x + 'px';
+      tip.style.top = Math.max(4, y) + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+
+    // ---- keyboard: one tab stop, arrow keys move to the nearest node in that direction -----------
+    var cur = hubEls[0];
+    function setCur(el) { cur = el; nodes.forEach(function (n) { n.setAttribute('tabindex', n === el ? '0' : '-1'); }); }
+    function center(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+    function nearest(from, dir) {
+      var f = center(from), best = null, bestScore = Infinity;
+      nodes.forEach(function (n) {
+        if (n === from) { return; }
+        var c = center(n), dx = c.x - f.x, dy = c.y - f.y, along, across;
+        if (dir === 'ArrowRight') { along = dx; across = dy; }
+        else if (dir === 'ArrowLeft') { along = -dx; across = dy; }
+        else if (dir === 'ArrowDown') { along = dy; across = dx; }
+        else { along = -dy; across = dx; }
+        if (along <= 1) { return; }
+        var score = along + 2 * Math.abs(across);
+        if (score < bestScore) { bestScore = score; best = n; }
+      });
+      return best;
+    }
+    function clearAll() {
+      sel = ''; query = ''; $('net-find').value = ''; matchH = {}; matchC = {};
+      $('net-status').textContent = ''; filterList(); render();
+    }
+    nodes.forEach(function (el) {
+      var key = keyOf(el);
+      el.addEventListener('click', function () { setSel(key); });
+      el.addEventListener('mouseenter', function () { peek = key; paint(); showTip(el); });
+      el.addEventListener('mouseleave', function () { peek = ''; paint(); hideTip(); });
+      el.addEventListener('focus', function () { setCur(el); peek = key; paint(); showTip(el); });
+      el.addEventListener('blur', function () { peek = ''; paint(); hideTip(); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          var n = nearest(el, e.key);
+          if (n) { n.focus(); }
+        } else if (e.key === 'Escape') { clearAll(); }
+        else if (e.key === 'Home') { e.preventDefault(); hubEls[0].focus(); }
+      });
+    });
+    setCur(hubEls[0]);
+
+    // ---- search ----------------------------------------------------------------------------------
+    var findEl = $('net-find');
+    var hubText = D.hubs.map(function (h) { return (h.short + ' ' + h.title + ' ' + h.meta).toLowerCase(); });
+    var citText = D.cits.map(function (c) { return (c.label + ' ' + c.title).toLowerCase(); });
+    var items = Array.prototype.slice.call(listEl.querySelectorAll('.nl-item'));
+    items.forEach(function (li) { li.setAttribute('data-t', li.textContent.toLowerCase()); });
+    function filterList() {
+      var secs = listEl.querySelectorAll('.nl-paper');
+      items.forEach(function (li) { li.hidden = query !== '' && li.getAttribute('data-t').indexOf(query) < 0; });
+      Array.prototype.forEach.call(secs, function (s) {
+        var title = s.querySelector('h3').textContent.toLowerCase();
+        var any = Array.prototype.some.call(s.querySelectorAll('.nl-item'), function (li) { return !li.hidden; });
+        s.hidden = query !== '' && !any && title.indexOf(query) < 0;
+      });
+    }
+    findEl.addEventListener('input', function () {
+      query = findEl.value.trim().toLowerCase();
+      matchH = {}; matchC = {};
+      var n = 0;
+      if (query) {
+        hubText.forEach(function (t, i) { if (t.indexOf(query) > -1) { matchH[i] = true; n++; } });
+        citText.forEach(function (t, i) { if (t.indexOf(query) > -1) { matchC[i] = true; n++; } });
+        $('net-status').textContent = n ? T.matches.replace('{n}', n) : T.no_match;
+      } else { $('net-status').textContent = ''; }
+      filterList();
+      paint();
+    });
+    findEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { clearAll(); }
+      else if (e.key === 'Enter' && query) {
+        var first = null, i;
+        for (i = 0; i < D.hubs.length && !first; i++) { if (matchH[i]) { first = 'h' + i; } }
+        for (i = 0; i < D.cits.length && !first; i++) { if (matchC[i]) { first = 'c' + i; } }
+        if (first) { sel = first; render(); }
+      }
+    });
+
+    // ---- list view -------------------------------------------------------------------------------
+    var toggle = $('net-toggle');
+    function setMode(list) {
+      listMode = list;
+      view.hidden = list; listEl.hidden = !list;
+      $('net-hint').hidden = list; $('net-keys').hidden = list;
+      toggle.setAttribute('aria-pressed', list ? 'true' : 'false');
+      toggle.textContent = list ? toggle.getAttribute('data-net') : toggle.getAttribute('data-list');
+    }
+    toggle.addEventListener('click', function () { setMode(!listMode); });
+    setMode(false);
+
+    $('net-clear').addEventListener('click', clearAll);
+    view.addEventListener('keydown', function (e) { if (e.key === 'Escape' && e.target.tagName !== 'INPUT') { clearAll(); } });
     render();
   }
 })();
