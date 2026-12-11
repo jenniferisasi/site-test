@@ -193,9 +193,9 @@ a.um-card:hover { border-color: var(--accent); }
 
 /* ------------------------------------------------ footer */
 .site-footer { margin-top: 24px; background: var(--footer-bg); color: var(--footer-ink); }
-.site-footer { margin-top: auto; }
+.site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; margin-top: 0; }
 body > * { width: 100%; }
-.footer-row { padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px; }
+.footer-row { padding-top: 4px; padding-bottom: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px; }
 .social { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
 .social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #fff; text-decoration: none; }
 .social a svg { width: 22px; height: 22px; fill: currentColor; display: block; }
@@ -254,3 +254,8 @@ html:not(.js) #net-view, html:not(.js) .net-controls, html:not(.js) .net-hint, h
 @media (max-width: 640px) { .net .hub-label { font-size: 11px; } .net-find input { width: 100%; } .net-find { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .net line, .net .hub, .net .cit { transition: none; } }
 .net-layout[hidden], .net-list[hidden], .nl-paper[hidden], .nl-item[hidden], .net-tip[hidden] { display: none !important; }
+
+.net-callout { display: inline-block; margin: 0 0 8px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; font-size: 16px; }
+.net-callout a { font-weight: 600; }
+.net-callout { border-radius: 8px; background: #faf3fa; border-color: #ead3ea; margin-bottom: 24px; }
+.net-callout p { margin: 0; }

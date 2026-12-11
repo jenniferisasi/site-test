@@ -107,12 +107,12 @@
     var D = JSON.parse(dataEl.textContent);
     var T = D.t;
     var $ = function (id) { return document.getElementById(id); };
-    var net = $('net'), view = $('net-view'), listEl = $('net-list'), tip = $('net-tip');
+    var net = $('net'), view = $('net-view'), tip = $('net-tip');
     var hubEls = Array.prototype.slice.call(net.querySelectorAll('.hub'));
     var citEls = Array.prototype.slice.call(net.querySelectorAll('.cit'));
     var lines = Array.prototype.slice.call(net.querySelectorAll('line'));
     var nodes = hubEls.concat(citEls);
-    var sel = '', peek = '', query = '', listMode = false;
+    var sel = '', peek = '', query = '';
     var matchH = {}, matchC = {};
 
     function keyOf(el) { return el.getAttribute('data-id'); }
@@ -197,7 +197,7 @@
       }
     }
     function render() { paint(); panel(); }
-    function setSel(next) { sel = (sel === next) ? '' : next; render(); }
+    function setSel(next) { sel = next; render(); }
 
     // ---- small label next to the node under the pointer or keyboard focus ----------------------
     function nodeText(el) {
@@ -265,17 +265,7 @@
     var findEl = $('net-find');
     var hubText = D.hubs.map(function (h) { return (h.short + ' ' + h.title + ' ' + h.meta).toLowerCase(); });
     var citText = D.cits.map(function (c) { return (c.label + ' ' + c.title).toLowerCase(); });
-    var items = Array.prototype.slice.call(listEl.querySelectorAll('.nl-item'));
-    items.forEach(function (li) { li.setAttribute('data-t', li.textContent.toLowerCase()); });
-    function filterList() {
-      var secs = listEl.querySelectorAll('.nl-paper');
-      items.forEach(function (li) { li.hidden = query !== '' && li.getAttribute('data-t').indexOf(query) < 0; });
-      Array.prototype.forEach.call(secs, function (s) {
-        var title = s.querySelector('h3').textContent.toLowerCase();
-        var any = Array.prototype.some.call(s.querySelectorAll('.nl-item'), function (li) { return !li.hidden; });
-        s.hidden = query !== '' && !any && title.indexOf(query) < 0;
-      });
-    }
+    function filterList() {}
     findEl.addEventListener('input', function () {
       query = findEl.value.trim().toLowerCase();
       matchH = {}; matchC = {};
@@ -298,20 +288,17 @@
       }
     });
 
-    // ---- list view -------------------------------------------------------------------------------
-    var toggle = $('net-toggle');
-    function setMode(list) {
-      listMode = list;
-      view.hidden = list; listEl.hidden = !list;
-      $('net-hint').hidden = list; $('net-keys').hidden = list;
-      toggle.setAttribute('aria-pressed', list ? 'true' : 'false');
-      toggle.textContent = list ? toggle.getAttribute('data-net') : toggle.getAttribute('data-list');
-    }
-    toggle.addEventListener('click', function () { setMode(!listMode); });
-    setMode(false);
-
     $('net-clear').addEventListener('click', clearAll);
+    // a click on empty space inside the network (not on a node) clears the selection
+    net.addEventListener('click', function (e) { if (!e.target.closest('.hub, .cit')) { sel = ''; render(); } });
     view.addEventListener('keydown', function (e) { if (e.key === 'Escape' && e.target.tagName !== 'INPUT') { clearAll(); } });
     render();
   }
+})();
+
+(function () {
+  var f = document.querySelector('.site-footer');
+  if (!f) { return; }
+  function pad() { document.body.style.paddingBottom = f.offsetHeight + 'px'; }
+  pad(); window.addEventListener('resize', pad); window.addEventListener('load', pad);
 })();
