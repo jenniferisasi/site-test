@@ -148,8 +148,8 @@ html:not(.js) .btn-abs { display: none; }
 .lg-dash { stroke-dasharray: 5 5; }
 .net-hint { margin: 16px 0 0; min-height: 44px; max-width: 80ch; font-size: 15px; line-height: 22px; }
 .net-layout { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; }
-.net-scroll { flex: 1 1 540px; max-width: 702px; min-width: 0; }
-.net { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.net-scroll { flex: 1 1 540px; max-width: 702px; min-width: 0; overflow-x: auto; }
+.net { position: relative; width: 100%; min-width: 600px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .net svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
 .net line { stroke-opacity: .5; stroke-width: 1.4; stroke-linecap: round; transition: stroke-opacity .15s; }
 .net .hub, .net .cit { position: absolute; margin: 0; padding: 0; border: 0; }
@@ -259,3 +259,5 @@ html:not(.js) #net-view, html:not(.js) .net-controls, html:not(.js) .net-hint, h
 .net-callout a { font-weight: 600; }
 .net-callout { border-radius: 8px; background: #faf3fa; border-color: #ead3ea; margin-bottom: 24px; }
 .net-callout p { margin: 0; }
+.net-keys { margin-top: 12px; }
+.net .hub-label { text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; background: transparent; }
