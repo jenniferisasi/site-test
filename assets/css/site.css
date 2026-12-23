@@ -345,3 +345,9 @@ details.p-sec[open] > summary { color: var(--ink); }
 .net.has-sel polygon.on { fill-opacity: 1; }
 .net .hub { cursor: pointer; }
 .net-tip { max-width: 360px; white-space: normal; }
+
+/* network: full window width */
+.net-layout { width: 100vw; margin-left: calc(50% - 50vw); padding: 0 28px; box-sizing: border-box; }
+.net-scroll { max-width: none; }
+html { overflow-x: clip; }
+.net-hint, .net-keys, .net-find, .net-lang { max-width: 1080px; margin-left: auto; margin-right: auto; }
