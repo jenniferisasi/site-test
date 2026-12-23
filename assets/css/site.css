@@ -313,3 +313,5 @@ details.p-sec[open] > summary { color: var(--ink); }
 
 .g-lego .g-flower { transform-origin: center; }
 .g-lego:hover .g-flower, .g-lego:focus-visible .g-flower { transform: scale(1.06); filter: brightness(1.08); }
+
+.net-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 12px 0 0; font-size: 14px; color: var(--muted); }
