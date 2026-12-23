@@ -183,7 +183,7 @@
       var list = $('p-list'); list.textContent = '';
       var link = $('p-link'); link.hidden = true;
       var cur = list, nsec = 0;
-      function sub(text) { var d = document.createElement('details'); d.className = 'p-sec'; d.open = nsec === 0; nsec++; var s = document.createElement('summary'); s.textContent = text; d.appendChild(s); list.appendChild(d); cur = d; }
+      function sub(text) { var d = document.createElement('details'); d.className = 'p-sec'; d.open = true; nsec++; var s = document.createElement('summary'); s.textContent = text; d.appendChild(s); list.appendChild(d); cur = d; }
       function plain(r) {
         var d = document.createElement('div'); d.className = 'p-ref';
         var l = document.createElement('b'); l.textContent = r.label;
@@ -196,7 +196,7 @@
         var h = D.hubs[selH];
         $('p-kind').textContent = T.kind_paper;
         $('p-title').textContent = h.title;
-        $('p-meta').textContent = h.meta + ' · ' + (h.x ? T.refs_n : (h.z ? T.linked : T.openalex)).replace('{n}', h.x ? h.nrefs : h.count);
+        $('p-meta').textContent = h.meta;
         var all = D.cits.map(function (c, i) { return { c: c, i: i }; }).filter(function (o) { return o.c.hubs.indexOf(selH) > -1 && citOn(o.i); });
         var citing = all.filter(function (o) { return o.c.kind === 'cit'; }), shared = all.filter(function (o) { return o.c.kind === 'ref'; });
         if (citing.length) { sub(T.list_cit.replace('{n}', citing.length)); citing.forEach(function (o) { cur.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); }); }
@@ -221,7 +221,7 @@
         $('p-title').textContent = T.none_title;
         $('p-meta').textContent = T.none_meta;
         sub(T.list_mine);
-        D.hubs.forEach(function (hb, i) { if (hubOn(i)) { cur.appendChild(item(hb.short, hb.x ? T.refs_n.replace('{n}', hb.nrefs) : hb.count + ' ' + (hb.z ? T.cit_unit_z : T.cit_unit), function () { setSel('h' + i); })); } });
+        D.hubs.forEach(function (hb, i) { if (hubOn(i)) { cur.appendChild(item(hb.short, hb.meta, function () { setSel('h' + i); })); } });
       }
     }
     function render() { paint(); panel(); }
@@ -230,7 +230,7 @@
     // ---- small label next to the node under the pointer or keyboard focus ----------------------
     function nodeText(el) {
       var key = keyOf(el), i = parseInt(key.slice(1), 10);
-      if (key.charAt(0) === 'h') { var h = D.hubs[i]; return h.short + ' · ' + (h.x ? h.nrefs + ' ' + T.tip_refs : h.count + ' ' + (h.z ? T.cit_unit_z : T.cit_unit)); }
+      if (key.charAt(0) === 'h') { var h = D.hubs[i]; return h.short + (h.meta ? ' · ' + h.meta.split(' · ')[0] : ''); }
       var c = D.cits[i]; return c.label + ' — ' + (c.title.length > 110 ? c.title.slice(0, 107) + '…' : c.title);
     }
     function showTip(el) {
@@ -317,14 +317,14 @@
     });
 
     $('net-clear').addEventListener('click', clearAll);
-    $('net-refs').addEventListener('click', function () {
+    if ($('net-refs')) { $('net-refs').addEventListener('click', function () {
       layer = !layer;
       this.setAttribute('aria-pressed', layer ? 'true' : 'false');
       net.classList.toggle('no-refs', !layer);
       view.classList.toggle('no-refs', !layer);
       if (!layer && document.activeElement && document.activeElement.offsetParent === null) { hubEls[0].focus(); }
       clearAll();
-    });
+    }); }
     // a click on empty space inside the network (not on a node) clears the selection
     net.addEventListener('click', function (e) { if (!e.target.closest('.hub, .cit')) { sel = ''; render(); } });
     view.addEventListener('keydown', function (e) { if (e.key === 'Escape' && e.target.tagName !== 'INPUT') { clearAll(); } });
