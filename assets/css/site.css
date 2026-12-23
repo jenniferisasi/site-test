@@ -315,3 +315,33 @@ details.p-sec[open] > summary { color: var(--ink); }
 .g-lego:hover .g-flower, .g-lego:focus-visible .g-flower { transform: scale(1.06); filter: brightness(1.08); }
 
 .net-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+.lego404-wrap { margin: 24px 0 8px; max-width: 560px; }
+.lego404 { width: 100%; height: auto; display: block; }
+
+/* phones: the footer scrolls with the page, and the garden scrolls sideways at a readable size */
+@media (max-width: 640px) { .site-footer { position: static; margin-top: 32px; } }
+.garden-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.garden-scroll svg { min-width: 680px; }
+
+.net-scroll { flex: 1 1 640px; max-width: 860px; }
+.net-panel { flex: 0 1 300px; }
+.net .hub-label { max-width: 150px; font-size: 13px; }
+
+/* wide network, details underneath */
+.net-scroll { flex: 1 1 100%; max-width: none; }
+.net-panel { flex: 1 1 100%; position: static; max-height: none; overflow: visible; scroll-margin-top: 80px; }
+.net-panel .p-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 28px; }
+.net-panel details.p-sec { grid-column: 1 / -1; }
+.net-panel details.p-sec[open] { display: contents; }
+.net-panel details.p-sec > summary { grid-column: 1 / -1; }
+.net .hub-label { max-width: 130px; font-size: 12.5px; }
+.net .hub-label { pointer-events: none; }
+.net .hub-label { max-width: 112px; font-size: 12px; }
+
+/* arrows */
+.net polygon { stroke: none; fill-opacity: .8; transition: fill-opacity .15s; }
+.net.has-sel polygon.dim { fill-opacity: .08; }
+.net.has-sel polygon.on { fill-opacity: 1; }
+.net .hub { cursor: pointer; }
+.net-tip { max-width: 360px; white-space: normal; }

@@ -110,7 +110,7 @@
     var net = $('net'), view = $('net-view'), tip = $('net-tip');
     var hubEls = Array.prototype.slice.call(net.querySelectorAll('.hub'));
     var citEls = Array.prototype.slice.call(net.querySelectorAll('.cit'));
-    var lines = Array.prototype.slice.call(net.querySelectorAll('line'));
+    var lines = Array.prototype.slice.call(net.querySelectorAll('line, polygon'));
     var nodes = hubEls.concat(citEls);
     var sel = '', peek = '', query = '';
     var matchH = {}, matchC = {};
@@ -177,6 +177,7 @@
       return b;
     }
     function panel() {
+      if (!$('p-kind')) { $('net-hint').textContent = sel ? T.hint_sel : T.hint; return; }
       var kind = sel.charAt(0), idx = parseInt(sel.slice(1), 10);
       var selH = kind === 'h' ? idx : -1, selC = kind === 'c' ? idx : -1;
       $('net-hint').textContent = sel ? T.hint_sel : T.hint;
@@ -224,12 +225,13 @@
         D.hubs.forEach(function (hb, i) { if (hubOn(i)) { cur.appendChild(item(hb.short, hb.meta, function () { setSel('h' + i); })); } });
       }
     }
-    function render() { paint(); panel(); }
-    function setSel(next) { sel = next; render(); }
+    function render() { paint(); panel(); refreshTip(); }
+    function setSel(next) { sel = next; render(); if (next) { var pn = document.querySelector('.net-panel'); var r = pn ? pn.getBoundingClientRect() : null; if (r && r.top > window.innerHeight - 120) { pn.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } } }
 
     // ---- small label next to the node under the pointer or keyboard focus ----------------------
     function nodeText(el) {
       var key = keyOf(el), i = parseInt(key.slice(1), 10);
+      if (key.charAt(0) === 'h' && !D.hubs[i].x && D.hubs[i].href) { var hh = D.hubs[i]; return hh.title + (hh.meta ? ' · ' + hh.meta.split(' · ')[0] : '') + (sel === key && !peek ? ' — ' + T.open_hint : ''); }
       if (key.charAt(0) === 'h') { var h = D.hubs[i]; return h.short + (h.meta ? ' · ' + h.meta.split(' · ')[0] : ''); }
       var c = D.cits[i]; return c.label + ' — ' + (c.title.length > 110 ? c.title.slice(0, 107) + '…' : c.title);
     }
@@ -247,6 +249,7 @@
       tip.style.top = Math.max(4, y) + 'px';
     }
     function hideTip() { tip.hidden = true; }
+    function refreshTip() { var cur2 = peek || sel; if (!cur2) { hideTip(); return; } var el2 = net.querySelector('[data-id="' + cur2 + '"]'); if (el2) { showTip(el2); } }
 
     // ---- keyboard: one tab stop, arrow keys move to the nearest node in that direction -----------
     var cur = hubEls[0];
@@ -273,11 +276,15 @@
     }
     nodes.forEach(function (el) {
       var key = keyOf(el);
-      el.addEventListener('click', function () { setSel(key); });
+      el.addEventListener('click', function () {
+        var i = parseInt(key.slice(1), 10), h = key.charAt(0) === 'h' ? D.hubs[i] : null;
+        if (sel === key && h && h.href) { window.location.href = h.href; return; }
+        setSel(key);
+      });
       el.addEventListener('mouseenter', function () { peek = key; paint(); showTip(el); });
-      el.addEventListener('mouseleave', function () { peek = ''; paint(); hideTip(); });
+      el.addEventListener('mouseleave', function () { peek = ''; paint(); refreshTip(); });
       el.addEventListener('focus', function () { setCur(el); peek = key; paint(); showTip(el); });
-      el.addEventListener('blur', function () { peek = ''; paint(); hideTip(); });
+      el.addEventListener('blur', function () { peek = ''; paint(); refreshTip(); });
       el.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
           e.preventDefault();
@@ -335,6 +342,6 @@
 (function () {
   var f = document.querySelector('.site-footer');
   if (!f) { return; }
-  function pad() { document.body.style.paddingBottom = f.offsetHeight + 'px'; }
+  function pad() { document.body.style.paddingBottom = getComputedStyle(f).position === 'fixed' ? f.offsetHeight + 'px' : ''; }
   pad(); window.addEventListener('resize', pad); window.addEventListener('load', pad);
 })();
