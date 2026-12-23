@@ -182,7 +182,8 @@
       $('net-hint').textContent = sel ? T.hint_sel : T.hint;
       var list = $('p-list'); list.textContent = '';
       var link = $('p-link'); link.hidden = true;
-      function sub(text) { var d = document.createElement('div'); d.className = 'p-sub'; d.textContent = text; list.appendChild(d); }
+      var cur = list, nsec = 0;
+      function sub(text) { var d = document.createElement('details'); d.className = 'p-sec'; d.open = nsec === 0; nsec++; var s = document.createElement('summary'); s.textContent = text; d.appendChild(s); list.appendChild(d); cur = d; }
       function plain(r) {
         var d = document.createElement('div'); d.className = 'p-ref';
         var l = document.createElement('b'); l.textContent = r.label;
@@ -198,14 +199,14 @@
         $('p-meta').textContent = h.meta + ' · ' + (h.x ? T.refs_n : (h.z ? T.linked : T.openalex)).replace('{n}', h.x ? h.nrefs : h.count);
         var all = D.cits.map(function (c, i) { return { c: c, i: i }; }).filter(function (o) { return o.c.hubs.indexOf(selH) > -1 && citOn(o.i); });
         var citing = all.filter(function (o) { return o.c.kind === 'cit'; }), shared = all.filter(function (o) { return o.c.kind === 'ref'; });
-        if (citing.length) { sub(T.list_cit.replace('{n}', citing.length)); citing.forEach(function (o) { list.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); }); }
+        if (citing.length) { sub(T.list_cit.replace('{n}', citing.length)); citing.forEach(function (o) { cur.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); }); }
         if (layer) {
           var cites = [], by = [];
           D.hedges.forEach(function (e) { if (e[0] === selH) { cites.push(e[1]); } if (e[1] === selH) { by.push(e[0]); } });
-          if (cites.length) { sub(T.list_cites); cites.forEach(function (hi) { list.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); }); }
-          if (by.length) { sub(T.list_citedby); by.forEach(function (hi) { list.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); }); }
-          if (shared.length) { sub(T.list_ref.replace('{n}', shared.length)); shared.forEach(function (o) { list.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); }); }
-          if (h.refs.length) { sub(T.list_other.replace('{n}', h.refs.length)); h.refs.forEach(function (r) { list.appendChild(plain(r)); }); }
+          if (cites.length) { sub(T.list_cites); cites.forEach(function (hi) { cur.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); }); }
+          if (by.length) { sub(T.list_citedby); by.forEach(function (hi) { cur.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); }); }
+          if (shared.length) { sub(T.list_ref.replace('{n}', shared.length)); shared.forEach(function (o) { cur.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); }); }
+          if (h.refs.length) { sub(T.list_other.replace('{n}', h.refs.length)); h.refs.forEach(function (r) { cur.appendChild(plain(r)); }); }
         }
       } else if (selC >= 0) {
         var c = D.cits[selC];
@@ -214,13 +215,13 @@
         $('p-meta').textContent = c.label;
         if (c.href) { link.href = c.href; link.textContent = T.open_work; link.hidden = false; }
         sub(c.kind === 'ref' ? T.list_refby : T.list_papers);
-        c.hubs.forEach(function (hi) { list.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); });
+        c.hubs.forEach(function (hi) { cur.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); });
       } else {
         $('p-kind').textContent = T.kind_none;
         $('p-title').textContent = T.none_title;
         $('p-meta').textContent = T.none_meta;
         sub(T.list_mine);
-        D.hubs.forEach(function (hb, i) { if (hubOn(i)) { list.appendChild(item(hb.short, hb.x ? T.refs_n.replace('{n}', hb.nrefs) : hb.count + ' ' + (hb.z ? T.cit_unit_z : T.cit_unit), function () { setSel('h' + i); })); } });
+        D.hubs.forEach(function (hb, i) { if (hubOn(i)) { cur.appendChild(item(hb.short, hb.x ? T.refs_n.replace('{n}', hb.nrefs) : hb.count + ' ' + (hb.z ? T.cit_unit_z : T.cit_unit), function () { setSel('h' + i); })); } });
       }
     }
     function render() { paint(); panel(); }

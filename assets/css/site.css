@@ -73,8 +73,7 @@ main.content { max-width: none; padding: 0; margin: 0; }
 .home-card .hc-title { font-family: var(--serif); font-size: 22px; font-weight: 600; }
 .home-card .hc-text { font-size: 15px; line-height: 1.55; color: var(--muted); }
 .home-card .hc-go { margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--accent); }
-.more { margin-top: 48px; max-width: none; }
-@media (min-width: 900px) { .more { column-count: 2; column-gap: 56px; } .more h2 { column-span: all; } .more p { max-width: none; break-inside: avoid-column; } }
+.more { margin-top: 48px; max-width: 880px; }
 .more h2 { font-size: 26px; }
 
 /* ------------------------------------------------ chips / filters */
@@ -282,3 +281,10 @@ html:not(.js) #net-view, html:not(.js) .net-controls, html:not(.js) .net-hint, h
 
 
 .net .hub { background: var(--c); }
+
+/* side panel: contained height, collapsible sections */
+.net-panel { align-self: flex-start; position: sticky; top: 76px; max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: contain; }
+details.p-sec { border-top: 1px solid var(--line); margin-top: 10px; }
+details.p-sec > summary { cursor: pointer; padding: 10px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); list-style-position: inside; }
+details.p-sec > summary:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+details.p-sec[open] > summary { color: var(--ink); }
