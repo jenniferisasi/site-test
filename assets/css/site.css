@@ -12,8 +12,8 @@
   --bg: #fff;
   --footer-bg: #1c1c1d;
   --footer-ink: #e8e8e8;
-  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Besley', Georgia, 'Times New Roman', serif;
+  --sans: 'Besley', Georgia, 'Times New Roman', serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,7 +73,8 @@ main.content { max-width: none; padding: 0; margin: 0; }
 .home-card .hc-title { font-family: var(--serif); font-size: 22px; font-weight: 600; }
 .home-card .hc-text { font-size: 15px; line-height: 1.55; color: var(--muted); }
 .home-card .hc-go { margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--accent); }
-.more { margin-top: 48px; max-width: 70ch; }
+.more { margin-top: 48px; max-width: none; }
+@media (min-width: 900px) { .more { column-count: 2; column-gap: 56px; } .more h2 { column-span: all; } .more p { max-width: none; break-inside: avoid-column; } }
 .more h2 { font-size: 26px; }
 
 /* ------------------------------------------------ chips / filters */
@@ -261,3 +262,20 @@ html:not(.js) #net-view, html:not(.js) .net-controls, html:not(.js) .net-hint, h
 .net-callout p { margin: 0; }
 .net-keys { margin-top: 12px; }
 .net .hub-label { text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; background: transparent; }
+.more h2 + p { margin-top: 0; }
+
+/* references layer */
+.lg-dot, .lg-self { stroke: var(--soft); stroke-width: 2; fill: none; }
+.lg-dot { stroke-dasharray: 2 4; stroke-linecap: round; }
+.lg-self { stroke-dasharray: 12 4 2 4; }
+.net-layer { margin-top: 8px; }
+.net line.sl { stroke-width: 2; stroke-opacity: .55; }
+.net line.rl { stroke-opacity: .4; }
+.net .cit.ref span { border-radius: 2px; transform: rotate(45deg) scale(.82); }
+.net .hub.extra { border-width: 2px; }
+.net.no-refs .cit.ref, .net.no-refs .hub.extra, .net.no-refs line.rl, .net.no-refs line.sl { display: none; }
+.p-sub { margin-top: 14px; padding-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.p-ref { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
+.p-ref b { font-size: 13px; line-height: 16px; }
+.p-ref span, .p-ref a { font-size: 13px; line-height: 18px; color: var(--muted); }
+.p-ref a { text-decoration: underline; text-underline-offset: 2px; }

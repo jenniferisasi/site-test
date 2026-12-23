@@ -114,6 +114,9 @@
     var nodes = hubEls.concat(citEls);
     var sel = '', peek = '', query = '';
     var matchH = {}, matchC = {};
+    var layer = true;
+    function hubOn(i) { return layer || !D.hubs[i].x; }
+    function citOn(i) { return layer || D.cits[i].kind !== 'ref'; }
 
     function keyOf(el) { return el.getAttribute('data-id'); }
     function neighbours(key) {
@@ -125,6 +128,12 @@
         if (kind === 'h' && e[0] === idx) { on.c[e[1]] = true; }
         if (kind === 'c' && e[1] === idx) { on.h[e[0]] = true; }
       });
+      if (kind === 'h' && layer) {
+        D.hedges.forEach(function (e) {
+          if (e[0] === idx) { on.h[e[1]] = true; }
+          if (e[1] === idx) { on.h[e[0]] = true; }
+        });
+      }
       return on;
     }
 
@@ -149,8 +158,9 @@
         el.setAttribute('aria-pressed', sel === 'c' + i ? 'true' : 'false');
       });
       lines.forEach(function (ln) {
-        var h = +ln.getAttribute('data-h'), c = +ln.getAttribute('data-c');
-        var lit = active ? ((kind === 'h' && h === idx) || (kind === 'c' && c === idx)) : (searching && (!!matchH[h] || !!matchC[c]));
+        var h = +ln.getAttribute('data-h'), c = +ln.getAttribute('data-c'), h2 = +ln.getAttribute('data-h2');
+        var lit = active ? ((kind === 'h' && (h === idx || h2 === idx)) || (kind === 'c' && c === idx))
+                         : (searching && (!!matchH[h] || (c > -1 && !!matchC[c]) || (h2 > -1 && !!matchH[h2])));
         ln.classList.toggle('on', (active || searching) && lit);
         ln.classList.toggle('dim', (active || searching) && !lit);
       });
@@ -172,28 +182,45 @@
       $('net-hint').textContent = sel ? T.hint_sel : T.hint;
       var list = $('p-list'); list.textContent = '';
       var link = $('p-link'); link.hidden = true;
+      function sub(text) { var d = document.createElement('div'); d.className = 'p-sub'; d.textContent = text; list.appendChild(d); }
+      function plain(r) {
+        var d = document.createElement('div'); d.className = 'p-ref';
+        var l = document.createElement('b'); l.textContent = r.label;
+        var t = r.href ? document.createElement('a') : document.createElement('span');
+        t.textContent = r.title; if (r.href) { t.href = r.href; }
+        d.appendChild(l); d.appendChild(t); return d;
+      }
+      $('p-list-h').textContent = '';
       if (selH >= 0) {
         var h = D.hubs[selH];
         $('p-kind').textContent = T.kind_paper;
         $('p-title').textContent = h.title;
-        $('p-meta').textContent = h.meta + ' · ' + (h.z ? T.linked : T.openalex).replace('{n}', h.count);
-        var rel = D.cits.map(function (c, i) { return { c: c, i: i }; }).filter(function (o) { return o.c.hubs.indexOf(selH) > -1; });
-        $('p-list-h').textContent = T.list_cit.replace('{n}', rel.length);
-        rel.forEach(function (o) { list.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); });
+        $('p-meta').textContent = h.meta + ' · ' + (h.x ? T.refs_n : (h.z ? T.linked : T.openalex)).replace('{n}', h.x ? h.nrefs : h.count);
+        var all = D.cits.map(function (c, i) { return { c: c, i: i }; }).filter(function (o) { return o.c.hubs.indexOf(selH) > -1 && citOn(o.i); });
+        var citing = all.filter(function (o) { return o.c.kind === 'cit'; }), shared = all.filter(function (o) { return o.c.kind === 'ref'; });
+        if (citing.length) { sub(T.list_cit.replace('{n}', citing.length)); citing.forEach(function (o) { list.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); }); }
+        if (layer) {
+          var cites = [], by = [];
+          D.hedges.forEach(function (e) { if (e[0] === selH) { cites.push(e[1]); } if (e[1] === selH) { by.push(e[0]); } });
+          if (cites.length) { sub(T.list_cites); cites.forEach(function (hi) { list.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); }); }
+          if (by.length) { sub(T.list_citedby); by.forEach(function (hi) { list.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); }); }
+          if (shared.length) { sub(T.list_ref.replace('{n}', shared.length)); shared.forEach(function (o) { list.appendChild(item(o.c.label, o.c.title, function () { setSel('c' + o.i); })); }); }
+          if (h.refs.length) { sub(T.list_other.replace('{n}', h.refs.length)); h.refs.forEach(function (r) { list.appendChild(plain(r)); }); }
+        }
       } else if (selC >= 0) {
         var c = D.cits[selC];
-        $('p-kind').textContent = T.kind_cit;
+        $('p-kind').textContent = c.kind === 'ref' ? T.kind_ref : T.kind_cit;
         $('p-title').textContent = c.title;
         $('p-meta').textContent = c.label;
         if (c.href) { link.href = c.href; link.textContent = T.open_work; link.hidden = false; }
-        $('p-list-h').textContent = T.list_papers;
+        sub(c.kind === 'ref' ? T.list_refby : T.list_papers);
         c.hubs.forEach(function (hi) { list.appendChild(item(D.hubs[hi].short, D.hubs[hi].title, function () { setSel('h' + hi); })); });
       } else {
         $('p-kind').textContent = T.kind_none;
         $('p-title').textContent = T.none_title;
         $('p-meta').textContent = T.none_meta;
-        $('p-list-h').textContent = T.list_mine;
-        D.hubs.forEach(function (hb, i) { list.appendChild(item(hb.short, hb.count + ' ' + (hb.z ? T.cit_unit_z : T.cit_unit), function () { setSel('h' + i); })); });
+        sub(T.list_mine);
+        D.hubs.forEach(function (hb, i) { if (hubOn(i)) { list.appendChild(item(hb.short, hb.x ? T.refs_n.replace('{n}', hb.nrefs) : hb.count + ' ' + (hb.z ? T.cit_unit_z : T.cit_unit), function () { setSel('h' + i); })); } });
       }
     }
     function render() { paint(); panel(); }
@@ -202,7 +229,7 @@
     // ---- small label next to the node under the pointer or keyboard focus ----------------------
     function nodeText(el) {
       var key = keyOf(el), i = parseInt(key.slice(1), 10);
-      if (key.charAt(0) === 'h') { var h = D.hubs[i]; return h.short + ' · ' + h.count + ' ' + (h.z ? T.cit_unit_z : T.cit_unit); }
+      if (key.charAt(0) === 'h') { var h = D.hubs[i]; return h.short + ' · ' + (h.x ? h.nrefs + ' ' + T.tip_refs : h.count + ' ' + (h.z ? T.cit_unit_z : T.cit_unit)); }
       var c = D.cits[i]; return c.label + ' — ' + (c.title.length > 110 ? c.title.slice(0, 107) + '…' : c.title);
     }
     function showTip(el) {
@@ -227,7 +254,7 @@
     function nearest(from, dir) {
       var f = center(from), best = null, bestScore = Infinity;
       nodes.forEach(function (n) {
-        if (n === from) { return; }
+        if (n === from || n.offsetParent === null) { return; }
         var c = center(n), dx = c.x - f.x, dy = c.y - f.y, along, across;
         if (dir === 'ArrowRight') { along = dx; across = dy; }
         else if (dir === 'ArrowLeft') { along = -dx; across = dy; }
@@ -271,8 +298,8 @@
       matchH = {}; matchC = {};
       var n = 0;
       if (query) {
-        hubText.forEach(function (t, i) { if (t.indexOf(query) > -1) { matchH[i] = true; n++; } });
-        citText.forEach(function (t, i) { if (t.indexOf(query) > -1) { matchC[i] = true; n++; } });
+        hubText.forEach(function (t, i) { if (hubOn(i) && t.indexOf(query) > -1) { matchH[i] = true; n++; } });
+        citText.forEach(function (t, i) { if (citOn(i) && t.indexOf(query) > -1) { matchC[i] = true; n++; } });
         $('net-status').textContent = n ? T.matches.replace('{n}', n) : T.no_match;
       } else { $('net-status').textContent = ''; }
       filterList();
@@ -289,6 +316,14 @@
     });
 
     $('net-clear').addEventListener('click', clearAll);
+    $('net-refs').addEventListener('click', function () {
+      layer = !layer;
+      this.setAttribute('aria-pressed', layer ? 'true' : 'false');
+      net.classList.toggle('no-refs', !layer);
+      view.classList.toggle('no-refs', !layer);
+      if (!layer && document.activeElement && document.activeElement.offsetParent === null) { hubEls[0].focus(); }
+      clearAll();
+    });
     // a click on empty space inside the network (not on a node) clears the selection
     net.addEventListener('click', function (e) { if (!e.target.closest('.hub, .cit')) { sel = ''; render(); } });
     view.addEventListener('keydown', function (e) { if (e.key === 'Escape' && e.target.tagName !== 'INPUT') { clearAll(); } });
