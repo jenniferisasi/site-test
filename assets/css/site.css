@@ -1,16 +1,16 @@
 /* Jennifer Isasi — site styles. Colors kept from the previous site:
    magenta accent, white background, black text, dark footer. */
 :root {
-  --accent: #b509ac;
-  --accent-dark: #7d0676;
-  --accent-tint: #f8e7f7;
+  --accent: #2f6b4f;
+  --accent-dark: #1f4a36;
+  --accent-tint: #e7f1ea;
   --ink: #000;
   --muted: #4d4d4d;
   --soft: #5f5f5f;
   --line: #e5e5e5;
   --line-strong: #cfcfcf;
   --bg: #fff;
-  --footer-bg: #1c1c1d;
+  --footer-bg: #1b2a22;
   --footer-ink: #e8e8e8;
   --serif: 'Besley', Georgia, 'Times New Roman', serif;
   --sans: 'Besley', Georgia, 'Times New Roman', serif;
@@ -114,7 +114,7 @@ main.content { max-width: none; padding: 0; margin: 0; }
 .btn-link { border: 1px solid var(--accent); }
 .btn-abs { border: 1px solid var(--line-strong); background: #fff; color: var(--ink); }
 .btn-abs:hover { border-color: var(--accent); }
-.abs { flex: 1 1 100%; margin-top: 4px; padding: 16px 20px; background: #faf3fa; border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0; }
+.abs { flex: 1 1 100%; margin-top: 4px; padding: 16px 20px; background: #f2f7f3; border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0; }
 .abs p { margin: 8px 0 0; max-width: 75ch; font-size: 15px; line-height: 1.6; }
 .abs .abs-head { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
 .abs a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; }
@@ -240,7 +240,7 @@ body > * { width: 100%; }
 .net .match { filter: drop-shadow(0 0 0 #000); }
 .net .match.hub { outline: 3px solid #000; outline-offset: 2px; }
 .net .match.cit span { outline: 3px solid #000; outline-offset: 1px; }
-.net-tip { position: absolute; z-index: 6; max-width: 280px; padding: 6px 10px; background: #1c1c1d; color: #fff; border-radius: 4px; font-size: 13px; line-height: 18px; pointer-events: none; }
+.net-tip { position: absolute; z-index: 6; max-width: 280px; padding: 6px 10px; background: #1b2a22; color: #fff; border-radius: 4px; font-size: 13px; line-height: 18px; pointer-events: none; }
 .net-keys { margin: 4px 0 0; max-width: 80ch; font-size: 13px; line-height: 20px; color: var(--soft); }
 .net-find input { min-height: 44px; width: 260px; max-width: 100%; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; background: #fff; color: var(--ink); }
 .net-find input:focus-visible, .chip:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
@@ -258,7 +258,7 @@ html:not(.js) #net-view, html:not(.js) .net-controls, html:not(.js) .net-hint, h
 
 .net-callout { display: inline-block; margin: 0 0 8px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; font-size: 16px; }
 .net-callout a { font-weight: 600; }
-.net-callout { border-radius: 8px; background: #faf3fa; border-color: #ead3ea; margin-bottom: 24px; }
+.net-callout { border-radius: 8px; background: #f2f7f3; border-color: #cfe1d5; margin-bottom: 24px; }
 .net-callout p { margin: 0; }
 .net-keys { margin-top: 12px; }
 .net .hub-label { text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; background: transparent; }
@@ -279,3 +279,6 @@ html:not(.js) #net-view, html:not(.js) .net-controls, html:not(.js) .net-hint, h
 .p-ref b { font-size: 13px; line-height: 16px; }
 .p-ref span, .p-ref a { font-size: 13px; line-height: 18px; color: var(--muted); }
 .p-ref a { text-decoration: underline; text-underline-offset: 2px; }
+
+
+.net .hub { background: var(--c); }
