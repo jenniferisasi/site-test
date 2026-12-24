@@ -351,3 +351,10 @@ details.p-sec[open] > summary { color: var(--ink); }
 .net-scroll { max-width: none; }
 html { overflow-x: clip; }
 .net-hint, .net-keys, .net-find, .net-lang { max-width: 1080px; margin-left: auto; margin-right: auto; }
+
+/* pieces garden */
+.garden figcaption { margin-top: 8px; }
+.g-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.g-glyph { display: inline-block; vertical-align: middle; }
+.g-keys .g-key { gap: 8px; }
+.g-keys .g-key { white-space: nowrap; }
